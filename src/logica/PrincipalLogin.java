@@ -3,9 +3,7 @@ package logica;
 import java.sql.Connection;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-//import java.util.Scanner;
 
-//import persistencia.CifradoCesarCompleto;
 import persistencia.ConexionMySql;
 
 public class PrincipalLogin {
@@ -14,17 +12,16 @@ public class PrincipalLogin {
 
 		fecha();
 		validarConexion();
-		CrearUsuariConClave.crearUsuariConClave();
+		//CrearUsuariConClave.crearUsuariConClave();
+		VerDatos.verDatosGenerales();
+		Busqueda.busquedaInteligente();
 
 	}
 
 	public static void fecha() {
 
 		LocalDateTime fechaHora = LocalDateTime.now();
-
-		// Formato personalizado
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"); // Formato personalizado
 		String fechaFormateada = fechaHora.format(formatter);
 		System.out.println("Fecha  y  hora " + fechaFormateada);
 	}
@@ -41,14 +38,6 @@ public class PrincipalLogin {
 
 	}
 
-//	@SuppressWarnings("resource")
-//	public static void Cifrado() {
-//
-//		System.out.println("\n \n CREA  TU  CLAVE \n");
-//		Scanner entrada = new Scanner(System.in);
-//		String text = entrada.next();
-//		System.out.println(CifradoCesarCompleto.cifrar(text, 3));
-//
-//	}
+
 
 }

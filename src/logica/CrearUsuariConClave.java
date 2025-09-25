@@ -15,36 +15,25 @@ public class CrearUsuariConClave {
 
 		Scanner entrada = new Scanner(System.in);
 
-		String nombre  = validarSoloLetras(entrada, "🧑 Ingresa tu nombre:");
+		String nombre = validarSoloLetras(entrada, "🧑 Ingresa tu nombre:");
 		String paterno = validarSoloLetras(entrada, "🧑 Ingresa tu apellido paterno:");
 		String materno = validarSoloLetras(entrada, "🧑 Ingresa tu apellido materno:");
-
+		String correo = ValidarCorreo.solicitarCorreoValido(entrada);
+		String claveCifrada = confirmaClave(entrada);
 		LocalDate fecNaci = solicitarFechaValida(entrada, 18); // 18 edad minima para el acceso
-		// convertir del tipo LocalDate la fecha a string
-		String fechaATipoTexto = fecNaci.toString();
+		String fechaATipoTexto = fecNaci.toString();// convertir del tipo LocalDate la fecha a string
 		Period edad = calcularEdadCompleta(fecNaci);
 		mostrarEdadCompleta(edad);
-
-        String correo = ValidarCorreo.solicitarCorreoValido(entrada);
-		String claveCifrada = validarClave(entrada);
-
 		int app = SeleccionarApp(entrada);
 		int rol = SeleccionarRol(entrada);
-
-		// int idClave = GestorClave.insertarClaveObtenerId(claveCifrada); por que tenia
-		// una tabla en especifico para la clave, l a cual ya se anexo a la tabl a
-		// usuarios
-
+	
 		GestorUsuario.insertUsuarios(nombre, paterno, materno, fechaATipoTexto, correo, app, rol, claveCifrada);
 	}
-	
-	
- static void mostrarEdadCompleta(Period edad) {
 
-	System.out.println("\n 🎂 Tienes " 
-				+ edad.getYears()	+ " años, " 		
-				+ edad.getMonths() 	+ " meses y "    	
-				+ edad.getDays()	+ " días.\n");
+	static void mostrarEdadCompleta(Period edad) {
+
+		System.out.println("\n 🎂 Tienes " + edad.getYears() + " años, " + edad.getMonths() + " meses y "
+				+ edad.getDays() + " días.\n");
 
 	}
 
@@ -64,7 +53,7 @@ public class CrearUsuariConClave {
 
 	public static int SeleccionarRol(Scanner entrada) {
 		System.out.println("""
-				Selecciona tu rol 
+				Selecciona tu rol
 				1 - Administrador
 				2 - Cliente
 				3 - Invitado
@@ -104,8 +93,8 @@ public class CrearUsuariConClave {
 	}
 
 	public static Period calcularEdadCompleta(LocalDate fechaNacimiento) {
-		//LocalDate hoy = LocalDate.now();
-		return Period.between(fechaNacimiento,  LocalDate.now());
+		// LocalDate hoy = LocalDate.now();
+		return Period.between(fechaNacimiento, LocalDate.now());
 	}
 
 	public static String validarSoloLetras(Scanner entrada, String mensaje) {
@@ -122,7 +111,7 @@ public class CrearUsuariConClave {
 		return texto;
 	}
 
-	public static String validarClave(Scanner entrada) {
+	public static String confirmaClave(Scanner entrada) {
 		boolean verificar = true;
 		do {
 			System.out.println("🔐 Crea tu clave:");
