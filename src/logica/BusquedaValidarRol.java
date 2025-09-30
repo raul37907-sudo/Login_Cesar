@@ -34,7 +34,6 @@ public class BusquedaValidarRol {
 	    return roles;
 	}
 	
-
 	static List<Usuario>busquedasPorRol(String buscarRol) {
 		 List<Usuario> listUsuariosEncontrados = new ArrayList<>();
 		    Integer idRol = obtenerIdRol(buscarRol);

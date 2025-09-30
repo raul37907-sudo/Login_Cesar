@@ -34,11 +34,11 @@ public class SalidasDeDatos {
 	public static void App(int app) {
 		switch (app) {
 		case  1 ->  System.out.println("App: " + "YouTube");
-		case  2 ->  System.out.println("App: " +"Prime");
-		case  3 ->  System.out.println("App: " +"Disney");
-		case  4 ->  System.out.println("App: " +"Netflix");
-		case  5 ->  System.out.println("App: " +"Vix");
-		default ->  System.out.println("App  fuera de catalogo");
+		case  2 ->  System.out.println("App: " + "Prime");
+		case  3 ->  System.out.println("App: " + "Disney");
+		case  4 ->  System.out.println("App: " + "Netflix");
+		case  5 ->  System.out.println("App: " + "Vix");
+		default ->  System.out.println("App No Asignada");
 		
 		}
 	}
@@ -50,7 +50,7 @@ public class SalidasDeDatos {
 		case  2 ->  System.out.println("Rol Cliente");
 		case  3 ->  System.out.println("Rol Invitado");
 		case  4 ->  System.out.println("Rol Metiche");
-		default ->  System.out.println("Rol  fuera de catalogo");
+		default ->  System.out.println("Rol App No Asignado");
 		
 		}
 	}

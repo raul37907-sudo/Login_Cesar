@@ -42,7 +42,7 @@ public class Busqueda { // con el patrón DAO DATA ACCES OBJECT
 		}
 
 		if (listUserEncontrados.isEmpty()) {
-			System.out.println(" NO  SE ENCONTRARON CONINCIDENCIAS ");
+			System.out.println("--> NO  SE ENCONTRARON CONINCIDENCIAS ...");
 		} else {
 			SalidasDeDatos.mostrarUsuarios(listUserEncontrados);
 		}
@@ -67,14 +67,14 @@ public class Busqueda { // con el patrón DAO DATA ACCES OBJECT
 			rs.close();
 
 		} catch (Exception e) {
-			System.out.println("Error en la busqueda" + e.getMessage());
+			System.out.println("Error en la busqueda." + e.getMessage());
 		}
 		return ListUsuarios;
 	}
 	
 private static Usuario busquedaPorCorreo(String buscarCorreo) {
 		
-		String sql = "SELECT * FROM usuario WHERE correo = ?";
+		String sql = "SELECT * FROM usuario WHERE e_mail  = ?";
 		
 		try {
 			PreparedStatement ps = conexion.prepareStatement(sql);
@@ -93,10 +93,10 @@ private static Usuario busquedaPorCorreo(String buscarCorreo) {
 	}
 
 	// 🧩 Método auxiliar para mapear ResultSet a objeto Usuario
-	static Usuario mapearUsuario(ResultSet rs) throws SQLException {
+	public static Usuario mapearUsuario(ResultSet rs) throws SQLException {
 
 		Usuario usuario = new Usuario();
-	   // usuario.setId(rs.getInt("id"));
+	    usuario.setId(rs.getInt("id_usuario"));
 	    usuario.setNombre(rs.getString("nombre"));
 	    usuario.setPaterno(rs.getString("apellido_paterno"));
 	    usuario.setMaterno(rs.getString("apellido_materno"));

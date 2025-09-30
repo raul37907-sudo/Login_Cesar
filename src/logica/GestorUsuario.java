@@ -7,8 +7,7 @@ import persistencia.ConexionMySql;
 
 public class GestorUsuario {
 
-	public static void insertUsuarios (String nombre, String paterno, String materno, String fecNaci,
-			                           String correo, int idApp, int idRol, String password ) {
+	public static void insertUsuarios (String nombre, String paterno, String materno, String fecNaci,String correo, int idApp, int idRol, String password ) {
 		try {
 			Connection conn =ConexionMySql.getInstancia().getConnection();
 			String sql = "INSERT INTO usuario(nombre, apellido_paterno, apellido_materno, " +
@@ -23,8 +22,8 @@ public class GestorUsuario {
 			ps.setDate   (pos++, java.sql.Date.valueOf(fecNaci));
 			ps.setString (pos++, correo);
 			ps.setBoolean(pos++,true);
-			ps.setInt    (pos++, 1);
-			ps.setInt    (pos++, 1);
+			ps.setInt    (pos++, idApp);
+			ps.setInt    (pos++, idRol);
 			ps.setString (pos++, password);
 			ps.executeUpdate();
 			System.out.println("✅ Registro de usuario insertado con exito ");

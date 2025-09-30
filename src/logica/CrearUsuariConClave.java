@@ -1,16 +1,21 @@
 package logica;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.PreparedStatement;
+
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+
 import java.util.Scanner;
 
+import persistencia.ConexionMySql;
 import persistencia.CifradoCesarCompleto;
 //import persistencia.GestorClave;
 
 public class CrearUsuariConClave {
-
 	public static void crearUsuariConClave() {
 
 		Scanner entrada = new Scanner(System.in);
@@ -26,11 +31,11 @@ public class CrearUsuariConClave {
 		mostrarEdadCompleta(edad);
 		int app = SeleccionarApp(entrada);
 		int rol = SeleccionarRol(entrada);
-	
-		GestorUsuario.insertUsuarios(nombre, paterno, materno, fechaATipoTexto, correo, app, rol, claveCifrada);
+
+	//	GestorUsuario.insertUsuarios(nombre, paterno, materno, fechaATipoTexto, correo, app, rol, claveCifrada);
 	}
 
-	static void mostrarEdadCompleta(Period edad) {
+	public static void mostrarEdadCompleta(Period edad) {
 
 		System.out.println("\n 🎂 Tienes " + edad.getYears() + " años, " + edad.getMonths() + " meses y "
 				+ edad.getDays() + " días.\n");
@@ -39,28 +44,37 @@ public class CrearUsuariConClave {
 
 	public static int SeleccionarApp(Scanner entrada) {
 
-		System.out.println("""
-				Selecciona tu app
-				1 - YouTube
-				2 - Amazon
-				3 - Disney
-				4 - Netflix
-				5 - Vix
-				""");
-		int app = entrada.nextInt();
+		System.out.println(" Selecciona tu app  :  ");
+		String sql = "SELECT id_app, nombre FROM Apps";
+
+	    try (PreparedStatement stmt = ConexionMySql.getInstancia().getConnection().prepareStatement(sql);
+	         ResultSet rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	        	System.out.println( rs.getString("id_app") + " - " + rs.getString("nombre"));
+	        
+	        }
+
+	    } catch (SQLException e) {
+	        System.err.println("❌ Error al obtener nombres de apps: " + e.getMessage());
+	    }		int app = entrada.nextInt();
 		return app;
 	}
 
 	public static int SeleccionarRol(Scanner entrada) {
-		System.out.println("""
-				Selecciona tu rol
-				1 - Administrador
-				2 - Cliente
-				3 - Invitado
-				4 - Metiche
-				""");
-		int rol = entrada.nextInt();
-		return rol;
+		System.out.println(" Selecciona tu ROL  :  ");
+		String sql = "SELECT id_rol, tipo_rol FROM Rol";
+
+	    try (PreparedStatement stmt = ConexionMySql.getInstancia().getConnection().prepareStatement(sql);
+	         ResultSet rs = stmt.executeQuery()) {
+
+	    	while (rs.next()) {
+	        	System.out.println( rs.getString("id_rol") + " - " + rs.getString("tipo_rol"));
+	        }
+	    } catch (SQLException e) {
+	        System.err.println("❌ Error al obtener nombres del rol: " + e.getMessage());
+	    }		int app = entrada.nextInt();
+		return app;
 	}
 
 	public static LocalDate solicitarFechaValida(Scanner entrada, int edadMinima) {

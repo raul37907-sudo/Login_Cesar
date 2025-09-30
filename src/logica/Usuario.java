@@ -8,29 +8,63 @@ public class Usuario {
 	private String nombre; 
 	private String paterno ;
 	private String materno ;
+	
 	private String correo;
 	private Date  fecNaci ;
 	private int estatus;
 	private int app ;
+	private String nomApp;
 	private int rol ;
+	private String nomRol;
+	private String clave ;
 
 	
 	
 	
-	public Usuario() {
+
+	
+	public String getNomApp() {
+		return nomApp;
+	}
+
+	public void setNomApp(String nomApp) {
+		this.nomApp = nomApp;
+	}
+
+	public String getNomRol() {
+		return nomRol;
+	}
+
+	public void setNomRol(String nomRol) {
+		this.nomRol = nomRol;
+	}
+
+
+
+
+
+		public Usuario() {
 	}
 	
-	public Usuario(int id, String nombre, String paterno, String materno, String correo, Date fecNaci, int estatus, int app, int rol) {
-	    this.id = id;
-	    this.nombre = nombre;
-	    this.paterno = paterno;
-	    this.materno = materno;
-	    this.correo = correo;
-	    this.fecNaci = fecNaci;
-	    this.estatus = estatus;
-	    this.app = app;
-	    this.rol = rol;
-	}    
+//	public Usuario(int id, String nombre, String paterno, String materno, String correo, Date fecNaci, int estatus, int app, int rol) {
+//	    this.id = id;
+//	    this.nombre = nombre;
+//	    this.paterno = paterno;
+//	    this.materno = materno;
+//	    this.correo = correo;
+//	    this.fecNaci = fecNaci;
+//	    this.estatus = estatus;
+//	    this.app = app;
+//	    this.rol = rol;
+//	}    
+	
+	public String getClave() {
+		return clave;
+	}
+
+	public void setClave(String clave) {
+		this.clave = clave;
+	}
 	
 	public String getNombre() {
 		return nombre;
@@ -91,10 +125,10 @@ public class Usuario {
 	
 	
 	
-//	@Override
-//	public String toString() {
-//		return "Usuario [id=" + id + ", nombre=" + nombre + ", paterno=" + paterno + ", materno=" + materno
-//				+ ", correo=" + correo + ", fecNaci=" + fecNaci + ", estatus=" + estatus + ", app=" + app + ", rol="
-//				+ rol + "] \n";
-//	}
+	@Override
+	public String toString() {
+		return "Usuario [id=" + id + ", nombre=" + nombre + ", paterno=" + paterno + ", materno=" + materno
+				+ ", correo=" + correo + ", fecNaci=" + fecNaci + ", estatus=" + estatus + ", app=" + app + ", nomApp="
+				+ nomApp + ", rol=" + rol + ", nomRol=" + nomRol + ", clave=" + clave + "]";
+	}
 }

@@ -22,13 +22,13 @@ public class ValidarCorreo {
     }
 
     public static boolean esCorreoValido(String correo) {
-        String regex = "^[\\w.-]+@([\\w-]+\\.)+[\\w-]{2,4}$";
+        String regex = "^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,6}$";
         return correo.matches(regex);
     }
 
     public static boolean tieneDominioPermitido(String correo) {
         String[] dominiosPermitidos = {"@empresa.com"
-        		+ "", "@corporativo.mx", "@miempresa.org", "@gmail.com","@hotmail.com" };
+        		+ "@EMPRESA.COM", "@corporativo.mx","@CORPORATIVO.MX", "@miempresa.org","@MIEMPRESA.ORG", "@gmail.com","@GMAIL.COM","@HOTMAIL.COM","@hotmail.com" };
         for (String dominio : dominiosPermitidos) {
             if (correo.endsWith(dominio)) return true;
         }
